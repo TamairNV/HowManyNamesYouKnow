@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+
+    <div class="container">  
+        <p id="name" class="text">Loading Please Wait</p>
+    </div>
+
+    <div class="container" style="border-color: rgba(255,255,255,0.3);"> 
+        <button class="button" type="button" id="Yes">
+            I Know This Person
+        </button>
+        <button class="button no" type="button" id="No">
+            I Do NOT Know This Person
+        </button>
+    </div>
+
+    <script src="{{ url_for('static', filename='names.js') }}"></script>
+</body>
+</html>

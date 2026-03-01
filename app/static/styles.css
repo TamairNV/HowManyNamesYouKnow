@@ -1,0 +1,223 @@
+:root {
+    --main-color: #414073;
+    --secondary-color: #568EA3;
+    --brightness-level: 1;
+    --star-color : white;
+    --accent1-color: #26C485;
+    --accent2-color: #D8315B;
+    --light-color: #F4EBE8;
+}
+html{
+    background-color: var(--main-color );
+}
+body {
+    background-color: #0f172a; /* Deep, dark lab blue */
+    /* Creates a subtle science/math grid */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 25px 25px; 
+    
+    min-height: 100dvh; 
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    gap: 30px; 
+    margin: 0;
+    padding: 20px; 
+}
+
+/* Creates a glowing "molecule" or energy orb behind the glass */
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 50vw;
+    height: 50vw;
+    background: var(--secondary-color); 
+    border-radius: 50%;
+    filter: blur(120px); /* Makes it a soft, glowing light */
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    opacity: 0.4;
+}
+
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px; /* Space between buttons */
+    padding: 30px; /* Breathing room inside the box */
+    
+    width: 90%; /* Takes up available space */
+    max-width: 600px; /* But stops at 600px wide */
+    
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    border-radius: 24px;
+    border: 2px solid var(--accent1-color);
+    container-type: inline-size;
+}
+
+.text {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--accent1-color);
+    font-weight: 600;
+    text-align: center;
+    margin: 0; /* Clears default paragraph spacing */
+    text-shadow:
+        -0.5px -0.5px 0 #000,
+         0.5px -0.5px 0 #000,
+        -0.5px  0.5px 0 #000,
+         0.5px  0.5px 0 #000;
+    font-size: clamp(24px, 8cqw, 48px); /* Tweaked the math slightly for the new box size */
+}
+
+.button {
+    background-color: var(--accent1-color); 
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit; 
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    flex-grow: 1; /* Makes buttons stretch to fill empty space evenly */
+}
+
+/* New class for the NO button to use your red accent */
+.button.no {
+    background-color: var(--accent2-color);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    filter: brightness(1.1);
+}
+
+.button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Glass container for the forms */
+.form-container, form {
+    background: rgba(255, 255, 255, 0.05); /* Darker glass for the tech vibe */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px; /* Keeps the form from getting ridiculously wide */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    color: white; 
+}
+
+/* Group spacing */
+.form-group, .form-field-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+/* Labels */
+label {
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: var(--secondary-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Input fields */
+input[type="text"], 
+input[type="password"], 
+.form-control {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Glow effect when typing */
+input[type="text"]:focus, 
+input[type="password"]:focus, 
+.form-control:focus {
+    border-color: var(--accent1-color);
+    box-shadow: 0 0 15px rgba(38, 196, 133, 0.2);
+}
+
+/* Errors and Flash Messages */
+.errors, .flash-error {
+    color: var(--accent2-color) !important; 
+    background: rgba(216, 49, 91, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 14px;
+    list-style-type: none;
+    margin-left: 0;
+}
+
+/* Submit buttons */
+input[type="submit"] {
+    width: 100%;
+    background-color: var(--accent1-color);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+}
+
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(38, 196, 133, 0.3);
+    filter: brightness(1.1);
+}
+
+.form-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: white;
+}
+
+.form-link a {
+    color: var(--accent1-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.form-link a:hover {
+    color: var(--accent2-color); /* Swaps to your pinkish-red on hover */
+    text-shadow: 0 0 10px rgba(216, 49, 91, 0.4);
+}

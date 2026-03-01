@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<div class="form-container">
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <h3>User Form</h3>
+
+        {% for field in form %}
+            {% if field.type != 'CSRFTokenField' and field.type != 'SubmitField' %}
+                <div class="form-field-group">
+                    {{ field.label }}<br>
+                    {{ field(class="form-control") }}
+
+                    {% if field.errors %}
+                        <ul class="errors" style="color: red;">
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% endfor %}
+
+        {{form.submit}}
+
+    </form>
+    <p class="form-link">
+    Already have an account? <a href="{{ url_for('main.login') }}">Log in here</a>
+</p>
+
+</div>
+
+</html>
