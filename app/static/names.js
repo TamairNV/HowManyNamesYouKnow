@@ -13,16 +13,18 @@ function getNames(count) {
       currentNames = data['names'];
       console.log(currentNames);
       currentNameIndex = 0;
-      next(); 
+      nameLabel.innerText = currentNames[currentNameIndex].name;
     });
 }
 
 function next(result) {
   console.log("next Names")
-  sendData(result,currentNames[currentNameIndex])
+ 
   if (currentNameIndex < currentNames.length) {
+     sendData(result,currentNames[currentNameIndex])
+     currentNameIndex++;
     nameLabel.innerText = currentNames[currentNameIndex].name;
-    currentNameIndex++;
+    
   } else {
     nameLabel.innerText = "Loading Please Wait"
     getNames(50)

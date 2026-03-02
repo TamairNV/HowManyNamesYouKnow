@@ -35,7 +35,7 @@ from faker import Faker
 
 fake = Faker()
 
-with open('wikipedia_mentions_top_list.csv', 'r', encoding='utf-8') as f:
+with open('name_popularity_results.csv', 'r', encoding='utf-8') as f:
     row_count = sum(1 for row in f)
     
 print(row_count)
@@ -44,11 +44,11 @@ print(row_count)
 def get_names():
     
     count = request.args.get('count', type= int,default=50)
-    print(f"getting {50} names")
+    print(f"getting {count} names")
     indexes = getNameIndexs(count)
     i = 0
     names = []
-    with open('wikipedia_mentions_top_list.csv', 'r',encoding='utf-8') as file:
+    with open('name_popularity_results.csv', 'r',encoding='utf-8') as file:
         reader = csv.reader(file)
         for row in reader:
             if i in indexes:
@@ -68,11 +68,10 @@ def get_names():
 
 
 
-from sqlManager import *
+from scripts.sqlManager import *
 
 
 @main.route('/login', methods=['GET', 'POST'])
-@limiter.limit('20 per minute')
 def login():
     
 
@@ -108,15 +107,17 @@ def login():
 def register():
     form = Register()
     client_ip = request.remote_addr
+    usernameTaken = False
     if form.validate_on_submit():
-        if is_username_free(form.username):
+        if is_username_free(form.username.data):
             create_user(form.username.data,form.confirmPassword.data)
             return redirect(url_for("main.login"))
         else:
+            usernameTaken = True
             flash('Invalid username or password.')
-            return render_template('register.html', form = form,name = form.username.data)
-
-    return render_template('register.html', form = form,name = form.username.data)
+            return render_template('register.html', form = form,name = form.username.data,error = usernameTaken)
+   
+    return render_template('register.html', form = form,name = form.username.data,error = usernameTaken)
 
 
 

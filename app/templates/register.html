@@ -10,7 +10,7 @@
     <form method="POST" novalidate>
         {{ form.hidden_tag() }}
 
-        <h3>User Form</h3>
+        <h3>Register</h3>
 
         {% for field in form %}
             {% if field.type != 'CSRFTokenField' and field.type != 'SubmitField' %}
@@ -28,7 +28,13 @@
                 </div>
             {% endif %}
         {% endfor %}
+                        {% if error %}
+            <ul class="errors" style="color: red;">
 
+                <li>Username Taken</li>
+
+            </ul>
+        {% endif %}
         {{form.submit}}
 
     </form>

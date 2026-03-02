@@ -2,10 +2,33 @@ import sys
 import orjson
 import csv
 
-output_file = "wikidata_names_final.csv"
-TARGET_CLASSES = {'Q5', 'Q95074', 'Q39201', 'Q11073', 'Q3629221', 'Q729', 'Q427443'}
 
-print("Starting the extraction...")
+def load_codes(filename):
+    codes = set()
+    try:
+        with open(filename, 'r', encoding='utf-8') as f:
+            next(f) 
+            for line in f:
+                
+                q_id = line.strip().split('/')[-1]
+                if q_id.startswith('Q'):
+                    codes.add(q_id)
+    except FileNotFoundError:
+        print(f"Make sure {filename} is in the same folder!")
+    return codes
+
+print("Loading massive category trees into memory...")
+
+
+FICTIONAL = load_codes('FictionalSubClasses.csv')
+MYTH_ANIMAL = load_codes('GodsAndAnimalsClasses.csv')
+HUMAN = {'Q5'}
+
+TARGET_CLASSES = HUMAN | FICTIONAL | MYTH_ANIMAL
+print(f"Loaded {len(FICTIONAL)} Fictional and {len(MYTH_ANIMAL)} Myth/Animal sub-categories.")
+
+output_file = "wikidata_names_final.csv"
+
 
 with open(output_file, 'w', newline='', encoding='utf-8') as f_out:
     writer = csv.writer(f_out)
@@ -15,7 +38,6 @@ with open(output_file, 'w', newline='', encoding='utf-8') as f_out:
     found = 0
 
     for line in sys.stdin:
-        #string skip
         if '"enwiki":{"site":"enwiki"' not in line:
             continue
             
@@ -24,10 +46,7 @@ with open(output_file, 'w', newline='', encoding='utf-8') as f_out:
         if line.endswith(","): line = line[:-1]
 
         try:
-            #Rust-powered JSON parser
             item = orjson.loads(line)
-            
-            # 3. Safe extraction
             wiki_title = item.get('sitelinks', {}).get('enwiki', {}).get('title')
             if not wiki_title:
                 continue
@@ -42,14 +61,17 @@ with open(output_file, 'w', newline='', encoding='utf-8') as f_out:
                     if isinstance(val, dict) and 'id' in val:
                         item_classes.add(val['id'])
             
+
             match = item_classes.intersection(TARGET_CLASSES)
             
             if match:
                 q_id = item.get('id', 'Unknown')
+                
+           
                 if 'Q5' in match: category = "Human"
-                elif match.intersection({'Q95074', 'Q39201', 'Q11073'}): category = "Fictional/Mythological"
-                elif 'Q3629221' in match: category = "Deity"
-                else: category = "Animal/Creature"
+                elif match.intersection(FICTIONAL): category = "Fictional"
+                elif match.intersection(MYTH_ANIMAL): category = "Myth/Animal/Deity"
+                else: category = "Other"
                     
                 writer.writerow([q_id, wiki_title, category])
                 found += 1
@@ -60,10 +82,18 @@ with open(output_file, 'w', newline='', encoding='utf-8') as f_out:
                 f_out.flush() 
 
         except Exception:
-            pass # Silently ignore corrupted lines
+            pass 
 
-print(f"Done! Total names found: {found}")
+print(f"Done! Total names extracted: {found}")
 
-#run with pigz -dc ../wiki/latest-all.json.gz | python3 fast_extract.py
+
+"""
+
+tmux new -s name_extraction
+pigz -dc ../wiki/latest-all.json.gz | python3 scripts/nameExtractor.py > output.log
+tmux attach -t name_extraction
+
+"""
+
 
 

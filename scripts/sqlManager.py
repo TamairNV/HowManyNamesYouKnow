@@ -59,7 +59,7 @@ def is_username_free(username):
     result = cursor.fetchone()
     
     conn.close()
-    
+    print(result)
     # Returns True if the user doesn't exist, False if they do
     return result is None 
 

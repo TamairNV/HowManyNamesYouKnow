@@ -5,7 +5,7 @@ from flask_wtf import CSRFProtect
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 import logging
-from sqlManager import *
+from scripts.sqlManager import *
 from config import Config
 
 
